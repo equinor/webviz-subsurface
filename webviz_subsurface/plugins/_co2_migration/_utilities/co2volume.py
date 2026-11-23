@@ -415,7 +415,7 @@ def _prepare_co2_at_date(
     color_choice = containment_info.color_choice
     mark_choice = containment_info.mark_choice
 
-    date_option = containment_info.date_option
+    date_option = containment_info.date_option  # pylint: disable=unused-variable
     df.query("date == @date_option", inplace=True)
 
     _add_sort_keys(df, containment_info)
@@ -697,13 +697,12 @@ def generate_co2_time_containment_one_realization_figure(
     else:
         sort_order = ["date", color_choice]
     df.sort_values(by=sort_order, inplace=True)
-    if y_limits[0] is None and y_limits[1] is not None:
+    y_min, y_max = y_limits[0], y_limits[1]
+    if y_min is None and y_max is not None:
         y_limits[0] = 0.0
-    elif y_limits[1] is None and y_limits[0] is not None:
-        maximum = df.groupby("date")["amount"].sum().max()
-        y_limits[1] = maximum * 1.05
-        if y_limits[1] <= y_limits[0]:
-            y_limits[1] = y_limits[0] + 1.0
+    elif y_max is None and y_min is not None:
+        maximum = df.groupby("date")["amount"].sum().max() * 1.05
+        y_limits[1] = y_min + 1.0 if maximum <= y_min else maximum
     elif (df["amount"] == 0.0).all() and y_limits == [None, None]:
         y_limits = [0.0, 1.0]
 
@@ -788,10 +787,10 @@ def _add_hover_info_in_field(
     prev_vals = {date: 0.0 for date in dates}
     date_dict = spaced_dates(dates, 4)  # type: ignore[arg-type]
 
-    x_values = []
-    y_values = []
-    hover_texts = []
-    hover_colors = []
+    x_values: List[Optional[str]] = []
+    y_values: List[Optional[float]] = []
+    hover_texts: List[Optional[str]] = []
+    hover_colors: List[str] = []
 
     for name, color in zip(cat_ord["type"], colors):
         sub_df = df[df["type"] == name]
@@ -924,6 +923,7 @@ def _connect_plume_groups(
 
 
 def _add_time_containment_trace(
+    # pylint: disable=too-many-arguments
     fig: go.Figure,
     category_df: pd.DataFrame,
     name: str,
@@ -971,8 +971,8 @@ def _add_merged_realization_trace(
         return
 
     x_values = []
-    y_parts = []
-    custom_data_parts = []
+    y_parts: List[np.ndarray] = []
+    custom_data_parts: List[np.ndarray] = []
 
     for realization, realization_df in category_df.groupby("REAL", sort=False):
         amounts = realization_df["amount"].to_numpy(dtype=np.float64, copy=False)
@@ -1109,7 +1109,7 @@ def generate_co2_time_containment_figure(
                 )
     else:
         hover_middle = (
-            "Realization: %{customdata[0]:.0f}<br>" "Proportion : %{customdata[1]:.1f}%"
+            "Realization: %{customdata[0]:.0f}<br>Proportion : %{customdata[1]:.1f}%"
         )
         _add_prop_to_df(df, ["REAL", "date"], [color_choice, mark_choice])
         display_df = df
@@ -1147,7 +1147,7 @@ def generate_co2_probability_figure(
     containment_info: ContainmentInfo,
     legend_only_traces: Optional[List[str]],
 ) -> go.Figure:
-    date_option = containment_info.date_option
+    date_option = containment_info.date_option  # pylint: disable=unused-variable
     df.query("date == @date_option", inplace=True)
     df.drop(columns=["date"], inplace=True)
     df.reset_index(drop=True, inplace=True)
@@ -1219,7 +1219,7 @@ def generate_co2_box_plot_figure(
     legendonly_traces: Optional[List[str]],
 ) -> go.Figure:
     eps = 0.00001
-    date_option = containment_info.date_option
+    date_option = containment_info.date_option  # pylint: disable=unused-variable
     df.query("date == @date_option", inplace=True)
     df.drop(columns=["date"], inplace=True)
     df.reset_index(drop=True, inplace=True)
