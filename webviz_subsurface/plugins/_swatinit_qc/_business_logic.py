@@ -177,7 +177,12 @@ class SwatinitQcDataModel:
             dframe["sample_weight"] = 1.0
             dframe.loc[dframe["QC_FLAG"] == "WATER", "sample_weight"] = 0.1
             dframe.loc[dframe["QC_FLAG"] == "PC_SCALED", "sample_weight"] = 0.5
-            return dframe.sample(max_points, weights=dframe["sample_weight"])
+            weights = dframe["sample_weight"].to_numpy()
+            # DataFrame.sample raises if max_points exceeds the sum of the weights
+            rows = np.random.choice(
+                len(dframe), size=max_points, replace=False, p=weights / weights.sum()
+            )
+            return dframe.iloc[rows]
         return dframe
 
     @staticmethod
