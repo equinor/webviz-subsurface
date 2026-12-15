@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1328](https://github.com/equinor/webviz-subsurface/pull/1328) - Use the same color for P10/P90 calculated cases for sensitivities from distributions (`TornadoPlot`)
 - [#1327](https://github.com/equinor/webviz-subsurface/pull/1327) - Added histograms to parameter distributions in `ParameterAnalysis`.
 
+### Changed
+- [#1389](https://github.com/equinor/webviz-subsurface/pull/1389) - Added support for `pandas` 3, which is now required (`pandas>=3,<4`). `pandas` 2 is no longer supported.
+
 ## [0.2.30] - 2024-06-10
 
 ### Added
