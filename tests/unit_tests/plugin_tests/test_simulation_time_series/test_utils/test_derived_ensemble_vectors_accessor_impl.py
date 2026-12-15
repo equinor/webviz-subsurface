@@ -90,10 +90,11 @@ AFTER_2262_DATES = pd.Series(
         datetime.datetime(2265,1,1),
         datetime.datetime(2265,2,1),
         datetime.datetime(2265,3,1),
-    ]
+    ],
+    dtype=object,
 )
-# NOTE: datetime.datetime after year 2262 is not converted to pd.Timestamp, thus
-# no need to make date column datetime object
+# NOTE: With dtype=object the dates are kept as datetime.datetime, thus no need to
+# make date column datetime object
 INPUT_AFTER_2262_DF = INPUT_DF.copy()
 INPUT_AFTER_2262_DF["DATE"] = AFTER_2262_DATES
 EXPECTED_INVTL_AFTER_2262_DF = EXPECTED_PER_INTVL_DF.copy()

@@ -183,9 +183,11 @@ AFTER_2262_MONTHLY_DATES = pd.Series(
         datetime.datetime(2265, 1, 1),
         datetime.datetime(2265, 2, 1),
         datetime.datetime(2265, 3, 1),
-    ]
+    ],
+    dtype=object,
 )
-# NOTE: datetime.datetime after year 2262 is not converted to pd.Timestamp!
+# NOTE: With dtype=object the dates are kept as datetime.datetime, thus no need to
+# make date column datetime object
 INPUT_MONTHLY_AFTER_2262_DF = INPUT_MONTHLY_DF.copy()
 INPUT_MONTHLY_AFTER_2262_DF["DATE"] = AFTER_2262_MONTHLY_DATES
 EXPECTED_PER_INTVL_MONTHLY_AFTER_2262_DF = EXPECTED_PER_INTVL_MONTHLY_DF.copy()

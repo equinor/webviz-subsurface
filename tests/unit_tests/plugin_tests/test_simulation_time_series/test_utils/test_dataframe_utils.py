@@ -3,6 +3,8 @@ import datetime
 import pandas as pd
 from pandas._testing import assert_frame_equal
 
+from webviz_subsurface._utils.dataframe_utils import make_date_column_datetime_object
+
 # pylint: disable=line-too-long
 from webviz_subsurface.plugins._simulation_time_series._views._subplot_view._utils.dataframe_utils import (
     create_relative_to_date_df,
@@ -28,6 +30,7 @@ def test_create_relative_to_date_df_consistent_realization_for_all_dates() -> No
             [datetime.datetime(2263, 4, 1), 3, 95.0, 185.0],
         ],
     )
+    make_date_column_datetime_object(input_df)
     expected_df = pd.DataFrame(
         columns=["DATE", "REAL", "A", "B"],
         data=[
@@ -45,6 +48,7 @@ def test_create_relative_to_date_df_consistent_realization_for_all_dates() -> No
             [datetime.datetime(2263, 4, 1), 3, 83.0, 15.0],
         ],
     )
+    make_date_column_datetime_object(expected_df)
 
     assert_frame_equal(
         create_relative_to_date_df(input_df, datetime.datetime(2263, 1, 1)), expected_df
@@ -69,6 +73,7 @@ def test_create_relative_to_date_df_relative_date_missing_a_realization() -> Non
             [datetime.datetime(2263, 4, 1), 3, 95.0, 185.0],
         ],
     )
+    make_date_column_datetime_object(input_df)
     expected_df = pd.DataFrame(
         columns=["DATE", "REAL", "A", "B"],
         data=[
@@ -82,6 +87,7 @@ def test_create_relative_to_date_df_relative_date_missing_a_realization() -> Non
             [datetime.datetime(2263, 4, 1), 2, 64.0, 15.0],
         ],
     )
+    make_date_column_datetime_object(expected_df)
 
     assert_frame_equal(
         create_relative_to_date_df(input_df, datetime.datetime(2263, 1, 1)), expected_df
@@ -107,6 +113,7 @@ def test_create_relative_to_date_df_relative_date_not_existing() -> None:
             [datetime.datetime(2263, 4, 1), 3, 95.0, 185.0],
         ],
     )
+    make_date_column_datetime_object(input_df)
 
     # Ensure dtype for columns for df with no rows
     _columns = {
