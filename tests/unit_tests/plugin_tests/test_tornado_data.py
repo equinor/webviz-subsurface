@@ -62,7 +62,14 @@ def test_tornado_data_init():
     tornado_data = TornadoData(
         dframe=input_df, reference="B", scale="Absolute", cutbyref=True
     )
-    assert tornado_data._calculate_tornado_table(input_df).to_dict("records") == [
+    tornado_table = tornado_data._calculate_tornado_table(input_df)
+    # The missing label of a single case sensitivity is NaN in a text column,
+    # and NaN does not compare equal to itself.
+    labels = ["low_label", "high_label"]
+    tornado_table[labels] = (
+        tornado_table[labels].astype(object).where(tornado_table[labels].notna(), None)
+    )
+    assert tornado_table.to_dict("records") == [
         {
             "low": 0.0,
             "low_base": 5.5,

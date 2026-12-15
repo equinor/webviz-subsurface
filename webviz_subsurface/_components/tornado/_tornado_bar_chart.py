@@ -107,15 +107,19 @@ class TornadoBarChart:
                         self._set_si_prefix(row["true_high"]),
                     ]
                 )
-                casename = f"{row['low_label']}  |  {row['high_label']}"
+                labels = [row["low_label"], row["high_label"]]
             else:
                 xvals = self._set_si_prefix_relative(row[f"{case}_tooltip"])
                 truevals = self._set_si_prefix(row[f"true_{case}"])
-                casename = row[f"{case}_label"]
+                labels = [row[f"{case}_label"]]
+            # A sensitivity with a single case has no label on the other side
+            casename = "  |  ".join(label for label in labels if pd.notna(label))
 
             text = f"<b>{xvals}</b>, " + ("<br>" if comb_label else "")
             if self._label_options == "detailed":
-                text += f"True: {truevals}, <br><b>Case: {casename}</b> "
+                text += f"True: {truevals}, "
+                if casename:
+                    text += f"<br><b>Case: {casename}</b> "
             barlabels.append(text)
         return barlabels
 
@@ -123,12 +127,12 @@ class TornadoBarChart:
         hovertext = []
         for _, row in self._tornadotable.iterrows():
             text = f"<b>Sensname: {row['sensname']}</b><br>"
-            if row["low_label"] is not None:
+            if pd.notna(row["low_label"]):
                 val = row["true_low"] if self._use_true_base else row["low_tooltip"]
                 text += (
                     f"{row['low_label']}: <b>{self._set_si_prefix_relative(val)}</b> "
                 )
-            if row["high_label"] is not None:
+            if pd.notna(row["high_label"]):
                 val = row["true_high"] if self._use_true_base else row["high_tooltip"]
                 text += (
                     f"{row['high_label']}: <b>{self._set_si_prefix_relative(val)}</b>"
