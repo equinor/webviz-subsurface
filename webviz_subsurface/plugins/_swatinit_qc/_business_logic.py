@@ -174,7 +174,7 @@ class SwatinitQcDataModel:
         """
         if dframe.shape[0] > max_points:
             dframe = dframe.copy()
-            dframe["sample_weight"] = 1
+            dframe["sample_weight"] = 1.0
             dframe.loc[dframe["QC_FLAG"] == "WATER", "sample_weight"] = 0.1
             dframe.loc[dframe["QC_FLAG"] == "PC_SCALED", "sample_weight"] = 0.5
             return dframe.sample(max_points, weights=dframe["sample_weight"])
