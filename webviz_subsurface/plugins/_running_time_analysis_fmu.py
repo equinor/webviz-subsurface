@@ -680,7 +680,7 @@ def make_status_df(
         + job_status_df["JOB"].astype(str)
         + "<br>"
         + "Running time: "
-        + job_status_df["RUNTIME"].astype(str)
+        + job_status_df["RUNTIME"].map(str)
         + " s"
         + "<br>"
         + "Status: "

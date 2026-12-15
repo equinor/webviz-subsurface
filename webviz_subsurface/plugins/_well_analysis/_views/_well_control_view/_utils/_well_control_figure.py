@@ -208,7 +208,7 @@ def get_filtered_smry(
     and averaging over realizations if that option is selected.
     """
     start_date = pd.to_datetime(node_network["start_date"])
-    end_date = pd.to_datetime(node_network["end_date"])
+    end_date = node_network["end_date"]
     sumvecs = ["REAL", "DATE", ctrlmode_sumvec] + [
         nodedict["pressure"]
         for nodedict in node_network["nodes"]
@@ -216,7 +216,7 @@ def get_filtered_smry(
     ]
     df = smry[smry.DATE >= start_date][sumvecs]
     if end_date is not None:
-        df = df[df.DATE < end_date]
+        df = df[df.DATE < pd.to_datetime(end_date)]
 
     if pressure_plot_mode == PressurePlotMode.MEAN:
         # Filter out realizations whitout production

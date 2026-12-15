@@ -25,7 +25,7 @@ class MapFigure:
         self._ertdf = (
             self._ertdf.drop(columns="ZONE")
             .groupby(["WELL", "DATE", "ENSEMBLE"])
-            .mean(numeric_only=False)
+            .mean(numeric_only=True)
             .reset_index()
         )
         self._traces: List[Dict[str, Any]] = []

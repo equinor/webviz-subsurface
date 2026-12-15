@@ -20,13 +20,18 @@ from webviz_subsurface._utils.dataframe_utils import (
 # fmt: off
 INPUT_EMPTY_DF = pd.DataFrame()
 INPUT_NO_ROWS_DF = pd.DataFrame(columns=["DATE", "A"])
+
+# NOTE: The DataFrame constructor converts datetime.datetime to pd.Timestamp, also
+# for year > 2262. Frames constructed with dtype=object keep the "DATE" values as
+# given, i.e. the "DATE"-column is a column of objects.
 INPUT_TIMESTAMP_DATETIME_DF = pd.DataFrame(
     columns=["DATE", "A"],
     data=[
         [pd.Timestamp(2000, 1, 1),       1.0],  # pd.Timestamp detected in df["DATE"][0]
         [datetime.datetime(2263, 2, 15), 1.0],
     ],
-)
+    dtype=object,
+).astype({"A": float})
 INPUT_DATETIME_YEAR_2020_DF = pd.DataFrame(
     columns=["DATE", "A"],
     data=[
@@ -46,7 +51,8 @@ INPUT_DATETIME_YEAR_2263_DF = pd.DataFrame(
         [datetime.datetime(2263, 2, 15), 2.0],
         [datetime.datetime(2263, 3, 15), 3.0],
     ],
-)
+    dtype=object,
+).astype({"A": float})
 INPUT_TIMESTAMP_YEAR_2020_DF = pd.DataFrame(
     columns=["DATE", "A"],
     data=[
@@ -70,7 +76,7 @@ EXPECTED_YEAR_2020_DF["DATE"] = pd.Series(
     EXPECTED_YEAR_2020_DF["DATE"].dt.to_pydatetime(), dtype=object
 )
 
-# Constructor not converting datetime.datetime for year > 2262 to pd.Timestamp
+# Constructed with dtype=object to keep "DATE" column on datetime.datetime format
 EXPECTED_YEAR_2263_DF = pd.DataFrame(
     columns=["DATE", "A"],
     data=[
@@ -78,7 +84,8 @@ EXPECTED_YEAR_2263_DF = pd.DataFrame(
         [datetime.datetime(2263, 2, 15), 2.0],
         [datetime.datetime(2263, 3, 15), 3.0],
     ],
-)
+    dtype=object,
+).astype({"A": float})
 # fmt: on
 
 # *******************************************************
@@ -157,7 +164,8 @@ def test_assert_date_column_is_datetime_object_datetime_timestamp_df() -> None:
             [pd.Timestamp(2000, 1, 1),      1.0],  # pd.Timestamp NOT detected in df["DATE"][1]
         ],
         columns=["DATE", "A"],
-    )
+        dtype=object,
+    ).astype({"A": float})
     # fmt: on
     try:
         assert_date_column_is_datetime_object(input_datetime_timestamp_df)
@@ -177,8 +185,9 @@ def test_assert_date_column_is_datetime_object_datetime_inconsistent_index_df() 
             [datetime.datetime(2263, 2, 15), 2.0],
             [datetime.datetime(2263, 3, 15), 3.0],
         ],
-        index = [2,5,9]
-    )
+        index = [2,5,9],
+        dtype=object,
+    ).astype({"A": float})
     # fmt: on
     try:
         assert_date_column_is_datetime_object(

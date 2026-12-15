@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from webviz_subsurface._models.ensemble_set_model import EnsembleSetModel
@@ -20,7 +21,7 @@ def test_single_ensemble(testdata_folder):
     assert len(smry.columns) == 934
     assert len(smry["DATE"].unique()) == 2369
     assert smry["ENSEMBLE"].unique() == ["iter-0"]
-    assert smry["ENSEMBLE"].dtype == np.dtype("O")
+    assert pd.api.types.is_string_dtype(smry["ENSEMBLE"])
     assert all(
         np.issubdtype(dtype, np.number)
         for dtype in smry.drop(["REAL", "ENSEMBLE", "DATE"], axis=1).dtypes
@@ -28,7 +29,7 @@ def test_single_ensemble(testdata_folder):
 
     parameters = emodel.load_parameters()
     assert all(col in parameters.columns for col in ["ENSEMBLE", "REAL"])
-    assert parameters["ENSEMBLE"].dtype == np.dtype("O")
+    assert pd.api.types.is_string_dtype(parameters["ENSEMBLE"])
     assert parameters["REAL"].dtype == np.dtype("int64")
     assert len(parameters.columns) == 56
 
@@ -49,7 +50,7 @@ def test_smry_load_multiple_ensembles(testdata_folder):
     assert len(smry.columns) == 934
     assert len(smry["DATE"].unique()) == 4167
     assert set(smry["ENSEMBLE"].unique()) == set(["iter-0", "iter-3"])
-    assert smry["ENSEMBLE"].dtype == np.dtype("O")
+    assert pd.api.types.is_string_dtype(smry["ENSEMBLE"])
     # assert smry["DATE"].dtype == np.dtype("O") # Fails due to wrong input data?
     assert smry["REAL"].dtype == np.dtype("int64")
     assert all(
@@ -65,13 +66,13 @@ def test_smry_load_multiple_ensembles(testdata_folder):
 
     parameters = emodel.load_parameters()
     assert all(col in parameters.columns for col in ["ENSEMBLE", "REAL"])
-    assert parameters["ENSEMBLE"].dtype == np.dtype("O")
+    assert pd.api.types.is_string_dtype(parameters["ENSEMBLE"])
     assert parameters["REAL"].dtype == np.dtype("int64")
     assert len(parameters.columns) == 56
 
     dframe = emodel.load_csv(Path("share") / "results" / "tables" / "rft.csv")
     assert "ENSEMBLE" in dframe.columns
-    assert dframe["ENSEMBLE"].dtype == np.dtype("O")
+    assert pd.api.types.is_string_dtype(dframe["ENSEMBLE"])
     assert len(dframe["ENSEMBLE"].unique()) == 2
     assert len(dframe.columns) == 15
 

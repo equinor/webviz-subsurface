@@ -40,7 +40,7 @@ def calc_from_cumulatives(
         column_keys = [column_keys]
 
     # Converting the DATE axis to datetime to allow for timedeltas
-    data.loc[:, ["DATE"]] = pd.to_datetime(data["DATE"])
+    data["DATE"] = pd.to_datetime(data["DATE"])
     _verify_time_index(data, time_index, time_index_input)
     # Creating a column of unique values per ensemble-realization combination. A non-zero
     # diff of this column will then mean that it is a diff between different realizations.

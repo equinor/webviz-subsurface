@@ -105,7 +105,8 @@ INPUT_YEAR_2263_DATES = pd.Series(
         datetime.datetime(2263, 3, 1),
         datetime.datetime(2263, 4, 1),
         datetime.datetime(2263, 5, 1),
-    ]
+    ],
+    dtype=object,
 )
 EXPECTED_YEAR_2263_DATES = pd.Series(
     [
@@ -114,10 +115,11 @@ EXPECTED_YEAR_2263_DATES = pd.Series(
         datetime.datetime(2263, 3, 1),
         datetime.datetime(2263, 4, 1),
         datetime.datetime(2263, 5, 1),
-    ]
+    ],
+    dtype=object,
 )
-# NOTE: datetime.datetime after year 2262 is not converted to pd.Timestamp, thus
-# no need to make date column datetime object
+# NOTE: With dtype=object the dates are kept as datetime.datetime, thus no need to
+# make date column datetime object
 INPUT_YEAR_2263_DF = INPUT_YEAR_2020_DF.copy()
 INPUT_YEAR_2263_DF["DATE"] = INPUT_YEAR_2263_DATES
 EXPECTED_STATISTICS_YEAR_2263_DF = EXPECTED_STATISTICS_YEAR_2020_DF.copy()

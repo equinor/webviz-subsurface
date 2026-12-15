@@ -97,7 +97,11 @@ def update_crossplot(
 def size_color_settings(
     df: pd.DataFrame, sizeby: ColorAndSizeByType, colorby: ColorAndSizeByType
 ) -> Tuple[np.float64, np.float64, np.float64]:
-    df = df.groupby(["WELL", "DATE", "ZONE", "TVD", "ENSEMBLE"]).mean().reset_index()
+    df = (
+        df.groupby(["WELL", "DATE", "ZONE", "TVD", "ENSEMBLE"])
+        .mean(numeric_only=True)
+        .reset_index()
+    )
 
     sizeref = df[sizeby.value].quantile(0.9)
     cmin = df[colorby.value].min()
@@ -107,7 +111,11 @@ def size_color_settings(
 
 
 def find_sim_range(df: pd.DataFrame) -> List[np.float64]:
-    df = df.groupby(["WELL", "DATE", "ZONE", "TVD", "ENSEMBLE"]).mean().reset_index()
+    df = (
+        df.groupby(["WELL", "DATE", "ZONE", "TVD", "ENSEMBLE"])
+        .mean(numeric_only=True)
+        .reset_index()
+    )
 
     max_sim = (
         df["SIMULATED"].max()

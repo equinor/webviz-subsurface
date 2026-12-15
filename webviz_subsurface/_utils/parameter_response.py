@@ -74,7 +74,13 @@ def filter_numerical_columns(
     """Filter to numerical columns, and respect ignore/include and filters.
     Also remove ENSEMBLE and REAL. Return list of column labels."""
     cols: List[str] = []
-    for col in df.columns[[np.issubdtype(dtype, np.number) for dtype in df.dtypes]]:
+    for col in df.columns[
+        [
+            pd.api.types.is_numeric_dtype(dtype)
+            and not pd.api.types.is_bool_dtype(dtype)
+            for dtype in df.dtypes
+        ]
+    ]:
         if (
             (column_ignore and col in column_ignore)
             or (col in ["ENSEMBLE", "REAL"])

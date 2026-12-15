@@ -484,7 +484,7 @@ def _get_zzdata(joint_ks_sorted, yy_data, xx_data, active_info):
     """Generate input values to heatmap,
     shows as missing data when 0active observations
     """
-    zz_data = joint_ks_sorted.loc[yy_data, xx_data].to_numpy()
+    zz_data = joint_ks_sorted.loc[yy_data, xx_data].to_numpy(copy=True)
     for yid in range(len(yy_data)):
         for xid, xxd in enumerate(xx_data):
             active_obs_info = active_info.at["ratio", xxd].split(" ")
